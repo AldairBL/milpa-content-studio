@@ -1,0 +1,25 @@
+{
+  "spec": {
+    "theme": "gnome2005",
+    "seed": "news-linux-73",
+    "scenes": [
+      { "type": "intro", "layout": "boot" },
+      {
+        "type": "news",
+        "layout": "notification",
+        "data": {
+          "tag": "Kernel Linux",
+          "headline": "¡Linus Torvalds presentó Linux 7.3!",
+          "bullets": ["Nueva versión oficial del kernel", "Mejoras en el planificador sched_ext", "Disponible para instalar ya"],
+          "source": "kernel.org"
+        }
+      },
+      {
+        "type": "terminal",
+        "layout": "window",
+        "data": { "title": "Comprueba tu versión", "lines": [{ "cmd": "uname -r", "out": ["7.3.0-linux-generic"] }] }
+      },
+      { "type": "outro", "layout": "boot" }
+    ]
+  }
+}

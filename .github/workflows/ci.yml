@@ -1,0 +1,181 @@
+name: CI
+
+# Proves the create-project template actually BOOTS end to end — not just that it type-checks.
+#
+# The load-bearing steps are deliberate. `coa` with no arguments must exit 0 AND list operations:
+# this dispatcher implements no command of its own, so an empty listing means the atoms never
+# arrived — a failure that a type-checker cannot see. Then one of those operations runs against the
+# real kernel, a live `php -S` returns 200, and the suite runs with a coverage floor.
+#
+# There is no `doctor` step, unlike milpa/skeleton: diagnosing a host is a host's capability, not
+# this floor's. What replaces it is stricter — that the projection pipeline delivered anything at all.
+#
+# No docs job: this is an app template, not a library, so it ships no generated API reference.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    # `edited` too: the title of a pull request becomes its squashed commit and the body stays public
+    # beside it, so the message gate reads both again whenever they change. No `concurrency` here:
+    # branch protection takes the run of the latest event, and cancelling one can leave it blocked.
+    types: [ opened, synchronize, reopened, edited ]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  boot:
+    name: Boot proof (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4']
+    continue-on-error: ${{ matrix.php == '8.4' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: xdebug
+
+      # The family's one copy of this gate lives in getmilpa/devtools. It reads this pull request's
+      # title, body and commits (or the commits a push added) and needs nothing from the checkout.
+      - name: Message gate (a commit speaks for its author alone)
+        uses: getmilpa/devtools/.github/actions/message-gate@main
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      # Once milpa/skeleton is published, the milpa/* dependencies resolve from Packagist; the
+      # composer.json `path` repositories (sibling packages in the framework monorepo) are simply
+      # ignored when those directories are absent, as they are on a standalone checkout.
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      # LA CARA TINY, primero y sin nada encima: esto es lo que recibe quien crea una app. Si arranca
+      # y no anuncia lo que no puede hacer, el corte es real; si no, el README miente (ADR-0040).
+      # Vive en `tools/boot-proof.sh` y no aquí adentro para que pueda correr en DOS lugares desde una
+      # sola fuente: esta CI, y la ceremonia de release en el árbol exportado ANTES de empujar.
+      # Inlineado sólo corría río abajo, y el 2026-08-04 cazó una regresión un minuto tarde: ya
+      # estaba publicada.
+      - name: Tiny by default — boots, and offers only what it can do
+        run: tools/boot-proof.sh
+
+      # The shipped suite also runs in a house: Composer has stamped its birth record and there
+      # is no source repository. A checkout with opt-ins alone missed both regressions in 0.52.0.
+      - name: Tiny suite after create-project, without .git
+        run: |
+          app="$RUNNER_TEMP/milpa-framework-house"
+          php -r '$record = json_decode(file_get_contents(".milpa/framework.json"), true); exit(is_array($record) && !array_key_exists("born", $record) ? 0 : 1);'
+          repository=$(php -r 'echo json_encode(["type" => "path", "url" => getcwd(), "options" => ["symlink" => false, "versions" => ["milpa/framework" => "dev-smoke"]]]);')
+          composer create-project --repository="$repository" --no-interaction --no-progress --remove-vcs \
+            milpa/framework "$app" dev-smoke
+          # A path repository can mirror a worktree's .git file even with --remove-vcs.
+          rm -rf "$app/.git"
+          cd "$app"
+          php -r '$record = json_decode(file_get_contents(".milpa/framework.json"), true); exit(isset($record["born"]) && !file_exists(".git") ? 0 : 1);'
+          vendor/bin/phpunit --fail-on-warning --fail-on-phpunit-warning
+          # THE HOUSE PASSES ITS OWN STATIC ANALYSIS. The skeleton ships PHPStan and a config (level 6 over src,
+          # public and config), and nothing ran it: a guard for a runtime below the skeleton's own floor sat
+          # dead in public/worker.php, and every new app failed its first `vendor/bin/phpstan analyse`
+          # (greenhouse evidence/1187). The house is analysed the way its owner would: its config, no flags.
+          vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      # The same suite in a house that ENABLED its capabilities (greenhouse decisions/0552). Every other
+      # step installs the opt-ins with Composer alone, so config/ never declares them; a person runs
+      # `capabilities:enable`, which writes config/operations.php and config/plugins.php. That house
+      # failed three assertions pinned to the fresh state while CI stayed green. The suite now asserts
+      # what the house declares, and this step keeps both houses in CI. The key is a throwaway: enable
+      # is a lasting change and does not run unsigned.
+      - name: Suite after capabilities:enable, in a create-project house
+        run: |
+          app="$RUNNER_TEMP/milpa-framework-enabled"
+          export GNUPGHOME="$RUNNER_TEMP/gnupg-enable"
+          mkdir -m 700 "$GNUPGHOME"
+          gpg --batch --pinentry-mode loopback --passphrase '' --quick-gen-key 'CI house <ci@milpa.invalid>' ed25519 sign never
+          repository=$(php -r 'echo json_encode(["type" => "path", "url" => getcwd(), "options" => ["symlink" => false, "versions" => ["milpa/framework" => "dev-smoke"]]]);')
+          composer create-project --repository="$repository" --no-interaction --no-progress --remove-vcs \
+            milpa/framework "$app" dev-smoke
+          rm -rf "$app/.git"
+          cd "$app"
+          for capability in milpa/agent milpa/ai-gateway milpa/auth milpa/data milpa/devtools milpa/mcp-server; do
+            php bin/coa capabilities:enable "$capability" --sign
+          done
+          # The control: the enable really declared what the suite now reads, or this step proves nothing.
+          grep -q 'DevToolsOperations' config/operations.php
+          grep -q 'PasskeyPlugin' config/plugins.php
+          vendor/bin/phpunit --fail-on-phpunit-warning
+          # And the same analysis here: enabling writes config/operations.php and config/plugins.php, which the
+          # skeleton's config reads too.
+          vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      # Y LA CARA COMPLETA. Los opt-in se instalan AQUI y no en require-dev: `create-project` instala
+      # los dev, asi que ponerlos ahi haria que toda app naciera con los seis puestos — el corte seria
+      # invisible justo donde importa.
+      - name: Install the opt-ins (for the tests that verify the other face)
+        run: |
+          # LOS TECHOS TAMBIEN VIVEN EN EL YAML, y ahi el riel de manifiestos no mira.
+          #
+          # Estos seis carets estaban clavados aqui, no en el composer.json, asi que el colapso a
+          # rangos (greenhouse decisions/0034) los dejo intactos y este paso empezo a fallar en cuanto
+          # los hermanos avanzaron: «milpa/devtools ^0.14 ... requires milpa/command ^0.7» contra un
+          # command que ya iba en 0.9.
+          #
+          # El rojo NO era una incompatibilidad real: era una enumeracion escondida donde nadie la
+          # buscó. Un manifiesto no es el unico lugar donde un requisito se escribe como historia.
+          composer require --dev --no-interaction --no-progress --prefer-dist \
+            "milpa/agent:>=0.7 <1.0" "milpa/ai-gateway:>=0.22 <1.0" "milpa/auth:>=0.3.4 <1.0" \
+            "milpa/data:>=0.2.2 <1.0" "milpa/devtools:>=0.28 <1.0" "milpa/mcp-server:>=0.4.3 <1.0"
+      - name: License gate (runtime deps must be MIT / BSD / Apache-2.0 / ISC)
+        run: |
+          composer licenses --no-dev --format=json | php -r '$d=json_decode(stream_get_contents(STDIN),true)?:[];$allow="~^(MIT|BSD-[0-9].*|Apache-2\\.0|ISC)$~";$bad=[];foreach(($d["dependencies"]??[]) as $n=>$i){$ls=(array)($i["license"]??[]);if($ls===[]){$bad[]="$n: (none declared)";continue;}$ok=false;foreach($ls as $l){if(preg_match($allow,(string)$l)){$ok=true;break;}}if(!$ok)$bad[]="$n: ".implode(" OR ",$ls);}if($bad){fwrite(STDERR,"Disallowed dependency licenses (only MIT/BSD/Apache-2.0/ISC allowed):\n- ".implode("\n- ",$bad)."\n");exit(1);}echo "license gate ok: ".count($d["dependencies"]??[])." runtime deps, each offered under MIT/BSD/Apache-2.0/ISC\n";'
+
+      - name: PHP syntax (php -l)
+        run: |
+          find src public config tests -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+          php -l bin/coa >/dev/null
+
+      - name: Code style (family standard, php-cs-fixer dry-run)
+        env:
+          PHP_CS_FIXER_IGNORE_ENV: 1
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+
+      - name: coa lists its operations (must exit 0 and not be empty)
+        run: |
+          php bin/coa | tee /tmp/coa-help.txt
+          grep -q 'plugins:list' /tmp/coa-help.txt
+          grep -q 'validate' /tmp/coa-help.txt
+          grep -q 'make' /tmp/coa-help.txt
+
+      - name: an operation runs against the real kernel
+        run: |
+          php bin/coa plugins:list --json | tee /tmp/coa-plugins.json
+          php -r '$d = json_decode(file_get_contents("/tmp/coa-plugins.json"), true); exit($d["ok"] === true && count($d["result"]["plugins"]) >= 2 ? 0 : 1);'
+
+      - name: Serve with php -S and prove GET / == 200
+        run: |
+          php -S 127.0.0.1:8000 -t public >/tmp/php-server.log 2>&1 &
+          SERVER_PID=$!
+          for _ in $(seq 1 40); do
+            if curl -sf -o /dev/null http://127.0.0.1:8000/; then break; fi
+            sleep 0.25
+          done
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/)
+          kill "$SERVER_PID" 2>/dev/null || true
+          echo "GET / -> $STATUS"
+          test "$STATUS" = "200"
+
+      - name: PHPUnit + coverage floor
+        env:
+          XDEBUG_MODE: coverage
+        run: |
+          vendor/bin/phpunit --coverage-clover=build/clover.xml
+          php tools/coverage-floor.php build/clover.xml 90
+
+      - name: Attribution gate
+        run: php tools/verify-attribution.php

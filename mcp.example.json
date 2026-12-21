@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "milpa-content-studio": {
+      "command": "php",
+      "args": [
+        "/RUTA/ABSOLUTA/A/milpa-content-studio/bin/coa",
+        "mcp"
+      ],
+      "env": {
+        "MILPA_TOKEN": "EMITE_UNO_CON_php_bin_coa_token_new_--actor=mcp-studio_--scopes='*'_--sign"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "spec": {
+    "kind": "tip",
+    "theme": "auto",
+    "seed": "post-alpine-001",
+    "kicker": "Tip Alpine.js",
+    "title": "Cierra un menú al hacer clic fuera",
+    "filename": "menu.latte",
+    "code": "<div x-data=\"{ open: false }\"\n     @click.outside=\"open = false\">\n  <button @click=\"open = !open\">\n    Menú\n  </button>\n</div>",
+    "page": "1/5"
+  }
+}

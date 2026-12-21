@@ -1,0 +1,24 @@
+{
+  "name": "pinguino-ds",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "reel": "remotion render src/index.ts Reel out/reel.mp4 --props=./specs/reel-tip.json",
+    "reel:news": "remotion render src/index.ts Reel out/reel-news.mp4 --props=./specs/reel-news.json",
+    "post": "remotion still src/index.ts Post out/post.png --props=./specs/post-tip.json",
+    "post:cover": "remotion still src/index.ts Post out/cover.png --props=./specs/post-cover.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2"
+  }
+}

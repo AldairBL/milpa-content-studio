@@ -1,0 +1,30 @@
+{
+  "spec": {
+    "theme": "auto",
+    "seed": "tip-doctrine-001",
+    "scenes": [
+      { "type": "intro" },
+      {
+        "type": "tip",
+        "data": {
+          "kicker": "Tip PHP",
+          "title": "Evita el problema N+1 en Doctrine",
+          "filename": "UserRepository.php",
+          "code": "$qb = $this->createQueryBuilder('u')\n    ->addSelect('p')\n    ->leftJoin('u.posts', 'p')\n    ->getQuery()\n    ->getResult();",
+          "caption": "Un solo JOIN en vez de una consulta por cada usuario."
+        }
+      },
+      {
+        "type": "terminal",
+        "data": {
+          "kicker": "Compruébalo",
+          "title": "Mira las consultas reales",
+          "lines": [
+            { "cmd": "php bin/console doctrine:query:sql 'SELECT COUNT(*) FROM user'", "out": ["count", "1280"] }
+          ]
+        }
+      },
+      { "type": "outro", "data": { "cta": "Sígueme para más tips de código" } }
+    ]
+  }
+}

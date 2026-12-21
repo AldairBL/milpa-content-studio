@@ -1,0 +1,36 @@
+# Registro de Decisiones (D³ Decision Log)
+
+> **Doctrina:** Un ADR no es lo que decidimos hacer; es lo que un slice **probó** con evidencia reproducible, con sus límites intactos y su condición de refutación explícita. Lo que no tiene evidencia o condición de refutación permanece **diferido**.
+
+## Decisiones Aceptadas (Decided with Evidence)
+
+| ID | Decisión (pasado) | Evidencia principal | Condición de refutación (resumen) | Archivo |
+| :--- | :--- | :--- | :--- | :--- |
+| ADR-001 | Una sola definición `CommandProvider` (`ContentOperations`) proyecta las operaciones a CLI y MCP con perfiles de efecto completos. | `phpunit`, `php bin/coa topics:list`, `.mcp.json` | Duplicación de lógica al agregar superficie HTTP o divergencia de esquema CLI/MCP. | [ADR-001](adr/ADR-001-command-as-atom-milpa-operations.md) |
+| ADR-002 | La máquina de estados `TopicStateMachine` impone aprobación humana explícita y orden por formato en modo fail-closed. | `PinguinoContentPluginTest::testStateMachineGuardsEnforceHumanApprovalAndOrder`, `topics.json` (`#1`, `#2`) | Bypass de `approvedBy` sin identidad verificada o explosión combinatoria de transiciones por formato. | [ADR-002](adr/ADR-002-editorial-state-machine-fail-closed-guards.md) |
+| ADR-003 | `scripts/generate_voice.py` con `edge-tts` y normalización fonética `TECH_PHONETICS` produce audio `.mp3` y `.vtt` consumible por Remotion. | `idempotency-keys-en-apis-de-pago-evita-cobros-du.mp3` (181K, `30.77s`), `.vtt` (669B) | Bloqueo/rate-limit del endpoint `edge-tts` o >10% de tecnicismos mal pronunciados fuera de `TECH_PHONETICS`. | [ADR-003](adr/ADR-003-edge-tts-voice-and-phonetic-normalization.md) |
+| ADR-004 | Una base compartida de componentes Remotion GNOME 2.12 renderiza tanto Reels 9:16 (`1080x1920` MP4) como carruseles IG 4:5 (`1080x1350` PNG). | `ffprobe` MP4 (`1080x1920`, `30.805s`, `h264`/`aac`), `file` PNGs (`1080x1350`, 3 slides) | Timeouts (>180s–300s) o desbordamiento visual que obligue a separar los árboles de layout. | [ADR-004](adr/ADR-004-remotion-gnome2-dual-target-rendering.md) |
+| ADR-005 | `PinguinoContentPlugin` usa `RepositoryFactory::fromConfig()` sobre SQLite (`var/app.sqlite`) con migración idempotente desde `topics.json`. | `testSqliteRepositoryPersistsQueriesAndMigratesFromJson`, `php bin/coa topics:list` (`count: 5`), `var/app.sqlite` (`40K`) | Errores `SQLITE_BUSY` bajo concurrencia o latencia >200 ms en `EntityQuery` con <1,000 temas. | [ADR-005](adr/ADR-005-sqlite-repository-via-repository-factory.md) |
+| ADR-006 | `TopicStateMachine` soporta estado `paused` con retorno exacto (`pausedFrom`) y `topics:list` expone vistas (`published`, `pending`, `ready`, `paused`). | `testPauseResumeAndOperationalListViews`, `phpunit` (`5 tests, 48 assertions`), `coa topics:list --view=*` | Falla de `resume` al restaurar estado previo o necesidad de incluir `post-ig` sin render en `ready`. | [ADR-006](adr/ADR-006-paused-state-and-editorial-list-views.md) |
+| ADR-007 | `pinguino-ds` es el renderer principal con apoyos por `ContentCategory`, marca de agua fija, wallpapers/dock GNOME 2005 y ritmo completo por escena. | `npm run typecheck`, `post_render` tema `#2` (`4` PNG `1080x1350`), `phpstan` (`0 errors`) | Desbordamiento visual por categoría o desfase de narración en Reels >40s. | [ADR-007](adr/ADR-007-pinguino-ds-principal-and-category-visuals.md) |
+| ADR-008 | `content:from-script`, `ScriptSceneBuilder` y `topics:approve-publish` habilitan guion del usuario, trazabilidad Telegram y aprobación visual sin marcar `published` en falso. | `PinguinoContentPluginTest` (`52 tests, 282 assertions`), `phpstan` (`0 errors`), `coa topics:list --view=approved_to_publish` | Necesidad de estado propio `approved_to_publish` en `TopicStatus` o edición manual frecuente de escenas autogeneradas. | [ADR-008](adr/ADR-008-user-script-telegram-traceability-and-visual-approval.md) |
+| ADR-009 | `TelegramPlugin` opera el estudio editorial desde Telegram (polling local, webhook `403` fail-closed, `SecretOverlay` y `OllamaContentAdvisor` sobre `qwen2.5-coder:14b`). | `TelegramPluginTest`, `POST /telegram/webhook` (`403`), Ollama live (`3` ideas JSON), entrega real `#6` y `#9` en Telegram | Pérdida/colisión de trabajos en `DetachedCliProductionDispatcher` (obligando a `milpa/jobs`) o >20% de JSON inválido en Ollama. | [ADR-009](adr/ADR-009-telegram-plugin-ollama-advisor-and-worker.md) |
+| ADR-010 | `pinguino-ds` (`pre-wrap`, `cps` dinámico ligado a `durationInFrames`, `useTyped` seguro), normalización defensiva en PHP y saneamiento `#`/`@`/emojis en `generate_voice.py` previenen cortes visuales y lectura de símbolos en voz. | `npm run typecheck` (`0`), prueba Python `normalize_for_tts`, re-render vivo `#9` (`19s`, `messageId: 31`) | Desbordamiento vertical en bloques >20 líneas o velocidad dinámica >90 cps ilegible en pantalla. | [ADR-010](adr/ADR-010-pinguino-ds-text-wrapping-timing-and-tts-sanitization.md) |
+
+---
+
+## Decisiones Diferidas (Deferred — Sin evidencia suficiente aún)
+
+| Tema | Por qué sigue diferido (Refusal Gate) | Qué slice lo activaría |
+| :--- | :--- | :--- |
+| **Publicación automática en Instagram (Slice 3 de SDD-001 / Slice A y D de SDD-002)** | `topics:publish` solo marca estado terminal local y `topics:approve-publish` deja el tema en `rendered` aprobado; falta verificar cuenta Business/Creator `@elpinguinoconsombrero`, evaluación empírica de Meta Muse vía MCP vs. Graph API directa y hosting HTTPS público para media. | Slice A y Slice D de [SDD-002](sdd/SDD-002-telegram-bot-y-publicacion-muse-ig.md) tras verificar cuenta Business/Creator. |
+| **Cola durable de render (`milpa/jobs`) y webhook HTTPS de Telegram en producción** | `DetachedCliProductionDispatcher` y `bin/telegram-worker.php` funcionan en local, pero no ofrecen reintentos durables ni DLQ ni se ha probado `POST /telegram/webhook` detrás de HTTPS público. | Habilitar `milpa/jobs --sign` y desplegar túnel/dominio HTTPS con `telegram:set-webhook --sign`. |
+| **Adaptador de API Key remota para `ContentAdvisorInterface` en Telegram** | Hoy `TelegramPlugin` conecta `OllamaContentAdvisor` local; no se ha probado un proveedor externo por `agent.apiKey` en `TelegramBotService`. | Slice específico implementando adaptador HTTP/gateway sobre `ContentAdvisorInterface`. |
+| **Autenticación/autorización real de `approvedBy` en dominio** | La identidad del llamador MCP ya se verifica con `MILPA_TOKEN` (`agy-content`) y en Telegram por `allowedChatIds`, pero `TopicStateMachine::approve` aún acepta cualquier string no vacío cuando se invoca directo. | Un slice sobre autorización real propagada al dominio desde el principal verificado. |
+| **Subtítulos `.vtt` quemados en video y portadas externas `covers/`** | `generate_voice.py` genera `.vtt`, pero `Reel.tsx` aún no los consume; tampoco se ha probado `covers/<slug>.png` externo. | Slice específico de subtítulos animados y portadas generadas en `pinguino-ds`. |
+
+---
+
+## Siguiente Pregunta Abierta
+
+> Con `@elpinguinoconsombrero` verificado como cuenta Business/Creator, ¿Meta Muse puede publicar Reels y carruseles consumiendo el servidor MCP de Milpa con URLs HTTPS públicas (Slice A de [SDD-002](sdd/SDD-002-telegram-bot-y-publicacion-muse-ig.md)), o conviene implementar publicación directa vía Instagram Graph API / puente (`n8n` / `Postiz`) tras la aprobación en Telegram?

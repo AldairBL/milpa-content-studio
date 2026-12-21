@@ -1,0 +1,55 @@
+.font-ui-retro {
+  font-family: 'DejaVu Sans', 'Inter', system-ui, sans-serif;
+}
+
+.font-mono-retro {
+  font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+}
+
+.gtk-outset {
+  background: #ede9e3;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #7d7971;
+  border-bottom: 2px solid #7d7971;
+}
+
+.gtk-inset {
+  background: #f5f3ef;
+  border-top: 2px solid #8c887e;
+  border-left: 2px solid #8c887e;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.gtk-button {
+  background: linear-gradient(180deg, #f7f5f1 0%, #e4dfd5 100%);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #7d7971;
+  border-bottom: 2px solid #7d7971;
+  border-radius: 4px;
+  color: #1e272e;
+}
+
+.gtk-button-active {
+  background: linear-gradient(180deg, #d7d2c7 0%, #e8e4db 100%);
+  border-top: 2px solid #7d7971;
+  border-left: 2px solid #7d7971;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.gtk-progress-trough {
+  background: #d8d3c9;
+  border: 1px solid #8c887e;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.gtk-progress-chunk {
+  background: linear-gradient(180deg, #8ae234 0%, #73d216 55%, #4e9a06 100%);
+  box-shadow: 0 0 12px rgba(115, 210, 22, 0.55);
+  height: 100%;
+}

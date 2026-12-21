@@ -1,0 +1,44 @@
+# El estado de ejecución se ignora desde `storage/.gitignore`, no desde aquí, y la diferencia es
+# funcional: ese archivo usa `*` + `!.gitignore`, así que ignora el contenido Y CONSERVA el
+# directorio. Ignorarlo desde la raíz dejaba `storage/` sin un solo archivo rastreado, git no versiona
+# directorios vacíos, y un `create-project` recién clonado tronaba al primer `plugins:disable`
+# —código 255— porque no había dónde escribir. Lo cazó el CI del repo publicado en su primer push.
+/vendor/
+/composer.lock
+/.php-cs-fixer.cache
+/.phpunit.cache/
+
+# LOS STREAMS DE SESIÓN SON ESTADO DE EJECUCIÓN, y se colaron una vez: correr las pruebas dejaba
+# `var/agent-sessions.jsonl` con sesiones de prueba dentro del paquete. El allowlist de
+# `export-framework.sh` no publica `var/`, así que nunca llegó a nadie — pero el monorepo se llenaba
+# de evidencia de laboratorio indistinguible de código.
+#
+# Se ignora el CONTENIDO y se conserva el directorio, por lo mismo que `storage/`: git no versiona
+# directorios vacíos, y una app sin `var/` no tiene dónde escribir su primera sesión.
+var/*
+!var/.gitignore
+
+# The machine's secrets — a credential written by `provider:declare`, which refuses to write at all
+# in a repository that would commit it. Its sibling `.milpa/agent.json` IS committed on purpose:
+# that one is the acta trail, and this one cannot travel (greenhouse decisions/0267).
+/.milpa/secrets.json
+
+# Coverage output: CI writes build/clover.xml for the floor gate.
+/build/
+
+# Local MCP config may hold MILPA_TOKEN (use mcp.example.json as template)
+/.mcp.json
+.env
+.env.*
+
+# Node / Remotion dependencies and generated audio/renders
+node_modules/
+pinguino-ds/public/audio/*
+!pinguino-ds/public/audio/.gitkeep
+remotion/public/audio/*
+pinguino-ds/out/
+remotion/out/
+
+# Python bytecode
+__pycache__/
+*.pyc

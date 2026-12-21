@@ -1,0 +1,33 @@
+{
+    "$comment": "Which milpa/framework this tree IS. Bumped by release-please on every release; extended with this house's birth record by the post-create-project script. See tools/stamp-framework.php.",
+    "version": "0.55.4",
+    "born": {
+        "version": "0.55.4",
+        "at": "2026-12-15T21:01:20+00:00",
+        "files": {
+            "bin/coa": "a82b5023fba005cc4adb5ab0a502d86d412d5c399a4a0f5eca0c54c9b762e976",
+            "bin/mcp-server.php": "c2c4b446eb6b7ee0225165f11c77c2f30c47b229b32a77b39e66cb03130067c5",
+            "composer.json": "e5aa343ce4d64d4e39d5cd87c0dc5ec858b902c6d04ac9970556d7825adb4481",
+            "config/app.php": "97dc859466f6950356edb5e11b778ed6192565910a8a3107a854bd350eed7ead",
+            "config/boot.php": "5d3be3e80f15bcfa1246aa1d35107b57b1ebea215ea15557667b7ca037761f57",
+            "config/http.php": "3c4145663cd9dbfcfab9f21c474b22964c3b4cf5117c6fe67681a20cf3d35e9f",
+            "config/operations.php": "6b76f9db22bfd0502f871fa97ed8053b9e8c3090a52a6943105cfd8f3ebc38b0",
+            "config/plugins.php": "9de07f4cbdfc95d234b6e8fe6309591101e269bf5914c696c38d887fb9f705b9",
+            "public/index.php": "7307708c3c47f55615c2667b25357ca06938045381078737af4a1502b358b600",
+            "public/router.php": "b9e549a895414bd3e5d0293f58cb82551d19a49d7c9ef23feee88170c3df8bd7",
+            "public/worker.php": "9e4718e22ee7e2266a4d3ee2547b8975375df533893e623a296897cee6caa731",
+            "recipes/notes.json": "212573b2ca6367613c9b96fe6292f390e348c419219956a01a55117ec9f99c25",
+            "src/Http/IdentityChain.php": "da85eb3ee3ad9cb8b41b156304a7043c1271314a0eb0e39a4f228d5edbc6f223",
+            "src/Http/IdentityWiring.php": "452131a89f93d317944840e6ade1aaf16f1703a5ab82735e1d8ec18556471d8d",
+            "src/Plugins/HelloPlugin/Controllers/DesignController.php": "4f47d9d50d5a399940c528f724e8fa289660a95208bd45323f55d8b80767f6ad",
+            "src/Plugins/HelloPlugin/Controllers/HomeController.php": "ef80827a12de52d46cc7ad6eee589471c9251109746f864d84834686864d84b2",
+            "src/Plugins/HelloPlugin/HelloPlugin.php": "e846ac365d6494e214c45fcdd8dfe0423df7f8de91080bc90c312223c31645d3",
+            "src/Plugins/HelloPlugin/HouseState.php": "589b648d8906c98b786fa055339d7d8017ba77c1af28cfe6e299beb0a8991c91",
+            "src/Plugins/OperationsHttpPlugin/OperationsHttpPlugin.php": "af8306eac57a1d1cc429d90896136b5c44fd55418bd303b7614282782e6b4321",
+            "tools/boot-proof.sh": "9b2b5475b69c46790f8bcd5da7f6c77ac3c62a70b97eb28769151e0501982a83",
+            "tools/coverage-floor.php": "425879cda712bfcf2429add56e33c63801e0555964066a8d2dc318b47de1aff5",
+            "tools/stamp-framework.php": "6e1150a845b3cf1942aae0766708a2b4526d70c83451c966abe9375d608f6367",
+            "tools/verify-attribution.php": "2f40fba4971c8fdc48298a3477895bedef302a11bfabc631757cf21d1061b9e1"
+        }
+    }
+}

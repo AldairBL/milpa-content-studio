@@ -1,0 +1,81 @@
+{
+    "name": "milpa-content-studio/app",
+    "description": "Milpa Content Studio — estudio editorial gobernado sobre Milpa Framework (CLI, MCP y Telegram) para convertir decisiones técnicas y guiones en Reels 9:16 y carruseles 4:5 con Remotion y edge-tts.",
+    "type": "project",
+    "license": "Apache-2.0",
+    "keywords": [
+        "milpa",
+        "framework",
+        "ai-agents",
+        "mcp",
+        "cli",
+        "plugins"
+    ],
+    "authors": [
+        {
+            "name": "Rodrigo Vicente - TeamX Agency",
+            "homepage": "https://x.com/rodrigoteamx"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "milpa/admin": ">=0.38.1 <1.0",
+        "milpa/app-runtime": ">=0.198 <1.0",
+        "milpa/auth": ">=0.12.0 <1.0",
+        "milpa/command": ">=0.5 <1.0",
+        "milpa/console": ">=0.13 <1.0",
+        "milpa/core": ">=0.6.2 <1.0",
+        "milpa/data": "^0.4.0",
+        "milpa/filtered-queries": "^0.1.0",
+        "milpa/live-tui": ">=0.4 <1.0",
+        "milpa/live-web": ">=0.27 <1.0",
+        "milpa/mcp-server": "^0.7.0",
+        "milpa/plugin": ">=0.8 <1.0",
+        "milpa/runtime": ">=0.16 <1.0",
+        "milpa/state-machine": "^0.1.2",
+        "milpa/tool-runtime": ">=0.13 <1.0",
+        "nyholm/psr7": "^1.8",
+        "nyholm/psr7-server": "^1.1"
+    },
+    "conflict": {
+        "milpa/agent": "<0.5",
+        "milpa/ai-gateway": "<0.8",
+        "milpa/live-tui": "<0.4"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.65",
+        "milpa/phpstan-rules": "^0.1.1",
+        "milpa/testing": "^0.1.2",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/coa"
+    ],
+    "config": {
+        "sort-packages": true
+    },
+    "suggest": {
+        "milpa/agent": "Sessions that outlive the process: plan, todos, permissions and `coa chat`",
+        "milpa/ai-gateway": "Let the agent RUN: a model on the other side of `coa agent`",
+        "milpa/auth": "Identity: turns a Bearer into an actor with scopes",
+        "milpa/data": "Persistence for tokens and entities, with four backends",
+        "milpa/devtools": "Scaffolding and diagnosis: `coa make`, `coa validate`, `coa doctor`",
+        "milpa/mcp-server": "The same operations exposed to an external MCP client"
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php tools/stamp-framework.php"
+        ]
+    }
+}
