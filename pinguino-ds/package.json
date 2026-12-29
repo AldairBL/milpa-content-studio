@@ -8,14 +8,20 @@
     "reel:news": "remotion render src/index.ts Reel out/reel-news.mp4 --props=./specs/reel-news.json",
     "post": "remotion still src/index.ts Post out/post.png --props=./specs/post-tip.json",
     "post:cover": "remotion still src/index.ts Post out/cover.png --props=./specs/post-cover.json",
+    "model:export": "python3 scripts/generate-tablet-texture.py && node scripts/export-penguin-glb.mjs",
+    "model:turnaround": "remotion still src/index.ts Penguin3DTurnaround out/penguin-3d-turnaround.png --gl=swangle",
+    "model:showcase": "remotion render src/index.ts Penguin3DShowcase out/penguin-3d-showcase.mp4 --gl=swangle",
+    "model:reel-example": "remotion render src/index.ts Penguin3DReelExample out/ejemplo-reel-pinguino-3d.mp4 --gl=swangle",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
     "@remotion/google-fonts": "4.0.550",
+    "@types/three": "^0.188.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "4.0.550"
+    "remotion": "4.0.550",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
