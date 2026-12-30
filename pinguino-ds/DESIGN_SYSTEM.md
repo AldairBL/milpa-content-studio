@@ -7,7 +7,8 @@ Lo que se repite siempre es la **marca**; lo que cambia es el **tema** y el **la
 - Colores base: marino `#243447`, cian neón `#22E4FF`, rojo sombrero `#E3262B`, naranja `#F6A81C`, blanco.
 - Tipografías: Montserrat (títulos, como el logo) · JetBrains Mono (código/terminal) · Ubuntu (ventanas GNOME).
 - Insignia circular del pingüino (arriba a la derecha en reels, abajo en imágenes).
-- Intro y cierre con el logo, y tu @ al final.
+- Mascota 3D animada (`<Penguin3D />` desde `public/models/pinguino-con-sombrero.glb`): protagonista en `intro` (`Wave` con anillo neón) y `outro` (`Celebrate`/`Turnaround`), y presentador animado en esquina inferior (`Type`/`Talk`) en todas las escenas de contenido de `Reel`.
+- Intro y cierre con el pingüino 3D, y tu @ al final.
 - Zonas seguras de Instagram: 220 px arriba, 380 px abajo, 64 px a los lados (`SAFE` en `tokens.ts`).
 - Todo está en `src/design/tokens.ts`.
 

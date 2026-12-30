@@ -136,7 +136,7 @@ Redacta el borrador completo para este tema de @elpinguinoconsombrero:
 
 REGLAS OBLIGATORIAS:
 1. Usa ortografía natural y técnica correcta en TODOS los campos (`ig_caption`, `hook`, `script_30s` y `scenes`). PROHIBIDO escribir palabras en fonética (como "diplói", "dóker", "kubernétis", "ricuest").
-2. En `ig_caption`, redacta una descripción atractiva, limpia y bien espaciada en TEXTO PLANO para Instagram con gancho, valor práctico, CTA y 6-8 hashtags populares al final. PROHIBIDO usar Markdown (**negrita**, *cursiva*, `backticks`, ###) porque Instagram no soporta Markdown.
+2. En `ig_caption`, redacta una descripción atractiva, limpia y bien espaciada en TEXTO PLANO para Instagram que COMPLEMENTE el video SIN copiar ni repetir el guion (`script_30s`): aporta una reflexión inicial, un checklist o resumen práctico distinto al guion, una pregunta para generar comentarios, CTA y 6-8 hashtags populares al final. PROHIBIDO usar Markdown (**negrita**, *cursiva*, `backticks`, ###) porque Instagram no soporta Markdown.
 3. En `script_30s`, redacta un guion natural de 70-85 palabras listo para narrar en voz alta: PROHIBIDO incluir hashtags (#), arrobas (@), emojis, URLs o markdown (si mencionas la cuenta, escribe "El Pingüino con Sombrero").
 
 Devuelve ÚNICAMENTE un JSON con esta forma:

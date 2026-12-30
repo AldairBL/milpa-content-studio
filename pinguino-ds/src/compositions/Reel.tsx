@@ -12,6 +12,25 @@ import { NewsScene } from "../scenes/NewsScene";
 import { TerminalScene } from "../scenes/TerminalScene";
 import { PipelineScene } from "../scenes/PipelineScene";
 import { BrandScene } from "../scenes/BrandScene";
+import { Penguin3D, PenguinAnimationName } from "../components/Penguin3D";
+
+const presenterConfigForScene = (
+  type: SceneType,
+): { animation: PenguinAnimationName; yaw: number } | null => {
+  switch (type) {
+    case "tip":
+      return { animation: "Type", yaw: 20 };
+    case "terminal":
+      return { animation: "Type", yaw: -18 };
+    case "pipeline":
+      return { animation: "Talk", yaw: -16 };
+    case "news":
+      return { animation: "Talk", yaw: 16 };
+    case "intro":
+    case "outro":
+      return null; // BrandScene ya protagoniza al Pingüino 3D en tamaño hero
+  }
+};
 
 const appForScene = (type: SceneType): AppIconId => {
   switch (type) {
@@ -47,13 +66,38 @@ export const Reel: React.FC<{ spec: ReelSpec }> = ({ spec }) => {
       <WallpaperProvider seed={seed} clock={spec.clock} pattern={spec.visualPlan?.pattern} forceGnomeDesktop dockLeftInset={dockLeftInset}>
         <AbsoluteFill style={{ background: theme.bg }}>
           <Series>
-            {scenes.map((s, i) => (
-              <Series.Sequence key={i} durationInFrames={s.frames}>
-                <SceneStageProvider sceneIndex={i} totalScenes={scenes.length} activeApp={appForScene(s.type)}>
-                  {renderScene(s, theme)}
-                </SceneStageProvider>
-              </Series.Sequence>
-            ))}
+            {scenes.map((s, i) => {
+              const presenter = presenterConfigForScene(s.type);
+              return (
+                <Series.Sequence key={i} durationInFrames={s.frames}>
+                  <SceneStageProvider sceneIndex={i} totalScenes={scenes.length} activeApp={appForScene(s.type)}>
+                    {renderScene(s, theme)}
+                    {presenter && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          right: 26,
+                          bottom: 132,
+                          pointerEvents: "none",
+                          filter: "drop-shadow(0 14px 24px rgba(0,0,0,0.52))",
+                        }}
+                      >
+                        <Penguin3D
+                          width={272}
+                          height={272}
+                          animation={presenter.animation}
+                          showRing={false}
+                          showTablet
+                          yaw={presenter.yaw}
+                          pitch={8}
+                          zoom={1.1}
+                        />
+                      </div>
+                    )}
+                  </SceneStageProvider>
+                </Series.Sequence>
+              );
+            })}
           </Series>
           <Watermark />
           {spec.audioFile && <Audio src={staticFile(spec.audioFile)} volume={1} />}

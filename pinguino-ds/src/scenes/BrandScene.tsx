@@ -4,7 +4,7 @@ import { Theme } from "../design/themes";
 import { brand, channel, fonts } from "../design/tokens";
 import { Desktop } from "../components/Desktop";
 import { Window } from "../components/Window";
-import { LogoFull } from "../components/Brand";
+import { Penguin3D } from "../components/Penguin3D";
 import { Enter, useTyped } from "../design/anim";
 import { Safe } from "./shared";
 
@@ -74,32 +74,53 @@ export const BrandScene: React.FC<{ theme: Theme; layout: string; kind: "intro" 
     const titleText = data?.title ?? channel.name;
     const hookText = data?.hook ?? channel.tagline;
     const catLabel = (data?.category ?? "dev").toUpperCase();
-    const titleSize = titleText.length <= 36 ? 68 : titleText.length <= 58 ? 56 : 48;
+    const titleSize = titleText.length <= 36 ? 64 : titleText.length <= 58 ? 54 : 46;
+    const floatY = Math.sin(frame / 12) * 8;
 
     return (
       <Desktop theme={theme} taskbar={titleText}>
-        <Safe justify="space-between" gap={28}>
+        <Safe justify="space-between" gap={22}>
           <Enter style={{ alignSelf: "flex-start" }}>
             <div style={{ background: brand.red, color: "#FFFFFF", fontFamily: fonts.display, fontWeight: 800, fontSize: 28, padding: "10px 24px", borderRadius: 8, letterSpacing: 1 }}>
               {catLabel} · {channel.name.toUpperCase()}
             </div>
           </Enter>
 
-          <Enter delay={4}>
-            <Window theme={theme} title={data?.coverImage ? "visor-imagenes — portada" : `${catLabel.toLowerCase()} — vista previa`}>
-              {data?.coverImage ? (
+          {data?.coverImage ? (
+            <Enter delay={4}>
+              <Window theme={theme} title="visor-imagenes — portada">
                 <Img src={staticFile(data.coverImage)} style={{ width: "100%", height: 340, objectFit: "cover", borderRadius: 8 }} />
-              ) : (
-                <TopicVisual category={data?.category} title={titleText} />
-              )}
-            </Window>
-          </Enter>
+              </Window>
+            </Enter>
+          ) : (
+            <div
+              style={{
+                alignSelf: "center",
+                transform: `translateY(${floatY}px) scale(${0.86 + 0.14 * s})`,
+                opacity: s,
+                marginTop: -12,
+                marginBottom: -12,
+                filter: "drop-shadow(0 18px 30px rgba(0,0,0,0.45))",
+              }}
+            >
+              <Penguin3D
+                width={540}
+                height={540}
+                animation="Wave"
+                showRing
+                showTablet
+                yaw={-14}
+                pitch={6}
+                zoom={1.06}
+              />
+            </div>
+          )}
 
-          <Enter delay={8} style={{ background: "rgba(14,22,33,.82)", border: `2px solid ${theme.accent}`, borderRadius: theme.radius + 8, padding: "34px 36px", display: "flex", flexDirection: "column", gap: 18 }}>
+          <Enter delay={8} style={{ background: "rgba(14,22,33,.84)", border: `2px solid ${theme.accent}`, borderRadius: theme.radius + 8, padding: "30px 34px", display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: titleSize, lineHeight: 1.08, color: "#FFFFFF" }}>
               {titleText}
             </div>
-            <div style={{ fontFamily: fonts.display, fontWeight: 500, fontSize: 34, lineHeight: 1.3, color: "#CFE0F5" }}>
+            <div style={{ fontFamily: fonts.display, fontWeight: 500, fontSize: 32, lineHeight: 1.3, color: "#CFE0F5" }}>
               {hookText}
             </div>
           </Enter>
@@ -119,15 +140,29 @@ export const BrandScene: React.FC<{ theme: Theme; layout: string; kind: "intro" 
   const l3 = useTyped(followCmd, t3, Math.max(36, Math.ceil(followCmd.length / Math.max(0.25, (t4 - t3) / fps))));
   const l4BudgetSec = Math.max(0.35, (durationInFrames * 0.72 - t4) / fps);
   const l4 = useTyped(cta, t4, Math.max(38, Math.ceil(cta.length / l4BudgetSec)));
+  const switchToSpinFrame = Math.round(durationInFrames * 0.55);
+  const spinOutro = frame >= switchToSpinFrame;
 
   if (layout === "boot")
     return (
       <Desktop theme={theme} taskbar={channel.name}>
-        <Safe gap={50}>
+        <Safe justify="space-between" gap={26}>
+          <div style={{ alignSelf: "center", transform: `scale(${0.84 + 0.16 * s})`, opacity: s, filter: "drop-shadow(0 16px 26px rgba(0,0,0,0.45))" }}>
+            <Penguin3D
+              width={430}
+              height={430}
+              animation="Celebrate"
+              showRing
+              showTablet
+              yaw={8}
+              pitch={6}
+              zoom={1.05}
+            />
+          </div>
           <Window theme={theme} title={`${channel.sub.toLowerCase()} — bash`}>
-            <div style={{ fontFamily: fonts.mono, fontSize: 38, lineHeight: 1.65, minHeight: 420, width: "100%", overflowWrap: "break-word", wordBreak: "break-word" }}>
+            <div style={{ fontFamily: fonts.mono, fontSize: 34, lineHeight: 1.55, minHeight: 340, width: "100%", overflowWrap: "break-word", wordBreak: "break-word" }}>
               <div style={{ color: theme.accent2 }}>{l1}</div>
-              <div style={{ color: theme.accent, fontWeight: 700, fontSize: 48 }}>{l2}</div>
+              <div style={{ color: theme.accent, fontWeight: 700, fontSize: 44 }}>{l2}</div>
               <div style={{ color: theme.accent2 }}>{l3}</div>
               <div style={{ whiteSpace: "pre-wrap", overflowWrap: "break-word", marginTop: 8 }}>{l4}</div>
             </div>
@@ -138,13 +173,44 @@ export const BrandScene: React.FC<{ theme: Theme; layout: string; kind: "intro" 
 
   return (
     <Desktop theme={theme} taskbar={channel.name} icons={false}>
-      <Safe gap={40}>
-        <div style={{ transform: `scale(${0.7 + 0.3 * s})`, opacity: s, alignSelf: "center" }}>
-          <LogoFull width={880} />
+      <Safe justify="space-between" gap={24}>
+        <Enter style={{ alignSelf: "center" }}>
+          <div style={{ background: brand.red, color: "#FFFFFF", fontFamily: fonts.display, fontWeight: 800, fontSize: 26, padding: "10px 26px", borderRadius: 999, letterSpacing: 1.5 }}>
+            {channel.sub} · {channel.tagline}
+          </div>
+        </Enter>
+        <div style={{ transform: `scale(${0.78 + 0.22 * s})`, opacity: s, alignSelf: "center", filter: "drop-shadow(0 20px 34px rgba(0,0,0,0.48))" }}>
+          <Penguin3D
+            width={580}
+            height={580}
+            animation={spinOutro ? "Turnaround" : "Celebrate"}
+            timeOffset={spinOutro ? -(switchToSpinFrame / fps) : 0}
+            showRing
+            showTablet
+            yaw={spinOutro ? 0 : 8}
+            pitch={6}
+            zoom={1.06}
+          />
         </div>
-        <Enter delay={20} style={{ textAlign: "center", fontFamily: fonts.display, fontWeight: 800, fontSize: 56, color: theme.text, lineHeight: 1.2 }}>
+        <Enter
+          delay={12}
+          style={{
+            background: "rgba(14,22,33,.86)",
+            border: `2px solid ${theme.accent}`,
+            borderRadius: theme.radius + 8,
+            padding: "28px 32px",
+            textAlign: "center",
+            fontFamily: fonts.display,
+            fontWeight: 800,
+            fontSize: 46,
+            color: "#FFFFFF",
+            lineHeight: 1.18,
+          }}
+        >
           {cta}
-          <div style={{ fontSize: 42, fontWeight: 700, color: theme.accent, marginTop: 14 }}>{channel.handle}</div>
+          <div style={{ fontFamily: fonts.mono, fontSize: 38, fontWeight: 700, color: theme.accent, marginTop: 14 }}>
+            {channel.handle}
+          </div>
         </Enter>
       </Safe>
     </Desktop>

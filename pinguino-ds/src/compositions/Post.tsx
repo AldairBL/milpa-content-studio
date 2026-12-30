@@ -229,6 +229,21 @@ export const Post: React.FC<{ spec: PostSpec }> = ({ spec }) => {
           </Window>
         );
       }
+      if (flat && !useCardWrap) {
+        return (
+          <div
+            style={{
+              background: "#fff",
+              borderRadius: theme.radius + 10,
+              padding: compact ? "26px 30px" : "34px 38px",
+              border: `5px solid ${ink}`,
+              boxShadow: `10px 10px 0 ${ink}`,
+            }}
+          >
+            {listInner}
+          </div>
+        );
+      }
       return listInner;
     }
     return null;

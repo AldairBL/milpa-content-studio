@@ -332,7 +332,7 @@ final readonly class ContentOperations implements CommandProvider
                     'type' => 'object',
                     'properties' => [
                         'id' => ['type' => 'string', 'description' => 'ID del tema aprobado'],
-                        'ig_caption' => ['type' => 'string', 'description' => 'Descripción en texto plano lista para Instagram (gancho + cuerpo + CTA + bloque final con hashtags populares). NO uses sintaxis Markdown (**negritas**, *cursivas*, `backticks`, ###) porque Instagram muestra los símbolos literalmente.'],
+                        'ig_caption' => ['type' => 'string', 'description' => 'Descripción en texto plano lista para Instagram que COMPLEMENTE el video sin copiar ni repetir el guion narrado (apertura breve + checklist o valor adicional + pregunta para comentarios + CTA + hashtags populares). NO uses sintaxis Markdown (**negritas**, *cursivas*, `backticks`, ###) porque Instagram muestra los símbolos literalmente.'],
                         'ig_hashtags' => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Lista de hashtags de mayor popularidad y alcance para el tema'],
                         'hook' => ['type' => 'string', 'description' => 'Gancho inicial (primeros 3 segundos)'],
                         'script_30s' => ['type' => 'string', 'description' => 'Guion narrado (~75-85 palabras para 30s). OBLIGATORIO: escribe TODOS los términos y tecnicismos en inglés con transcripción fonética al español (ej. Kubernetes -> kubernétis, Docker -> dóker, graceful shutdown -> gréisful shátdaun, SIGTERM -> sigtérm, pod -> pód, deploy -> diplói, request -> ricuest, JSON -> yéison) para que edge-tts los pronuncie bien. En ig_caption, hook y scenes conserva el inglés original.'],
