@@ -1,6 +1,16 @@
 # Changelog
 
 
+## [0.56.0](https://github.com/AldairBL/milpa-content-studio/compare/v0.55.4...v0.56.0) (2026-12-30)
+
+
+### Features
+
+* initial public release of milpa-content-studio ([1e283b8](https://github.com/AldairBL/milpa-content-studio/commit/1e283b8e648ed2e29a495349054833fa9607d78c))
+* **pinguino-ds:** add animated 3D penguin mascot model and Remotion integration ([7708c9d](https://github.com/AldairBL/milpa-content-studio/commit/7708c9ddbc6323b1cc167f5fa5270b3656f9f438))
+* **pinguino-ds:** add pop_os and omarchy design themes ([735ce02](https://github.com/AldairBL/milpa-content-studio/commit/735ce02c80adc7fdbec87d22fa37d8ab7f4b5d89))
+* **pinguino-ds:** integrate 3D penguin mascot across Reels, add ReelCover, and refine content/voice rules ([6345257](https://github.com/AldairBL/milpa-content-studio/commit/6345257660d06b31525a7385c9b44bbe3895df8c))
+
 ## [0.55.4](https://github.com/getmilpa/framework/compare/v0.55.3...v0.55.4) (2026-12-14)
 
 
