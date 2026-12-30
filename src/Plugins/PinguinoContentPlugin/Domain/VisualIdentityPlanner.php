@@ -11,8 +11,8 @@ namespace App\Plugins\PinguinoContentPlugin\Domain;
  */
 final class VisualIdentityPlanner
 {
-    public const THEMES = ['flat', 'ide', 'neon', 'gnome2005', 'fedora', 'ubuntu', 'mint'];
-    public const PALETTES = ['sombrero', 'aurora', 'terminal', 'solar', 'fedora', 'yaru', 'cinnamon'];
+    public const THEMES = ['flat', 'ide', 'neon', 'gnome2005', 'fedora', 'ubuntu', 'mint', 'pop_os', 'omarchy'];
+    public const PALETTES = ['sombrero', 'aurora', 'terminal', 'solar', 'fedora', 'yaru', 'cinnamon', 'cosmic', 'tokyonight'];
     public const PATTERNS = ['grid', 'orbit', 'blueprint'];
     public const COMPOSITIONS = ['poster', 'card', 'split'];
     public const MOTIONS = ['snap', 'flow', 'build'];
@@ -23,6 +23,8 @@ final class VisualIdentityPlanner
         'fedora' => 'fedora',
         'ubuntu' => 'yaru',
         'mint' => 'cinnamon',
+        'pop_os' => 'cosmic',
+        'omarchy' => 'tokyonight',
         'flat' => 'sombrero',
         'gnome2005' => 'sombrero',
         'neon' => 'aurora',

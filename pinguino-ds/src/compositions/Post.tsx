@@ -149,8 +149,24 @@ export const Post: React.FC<{ spec: PostSpec }> = ({ spec }) => {
 
   const padLeft = distro === "ubuntu" ? 96 : compact ? 50 : 68;
   const padRight = compact ? 50 : 68;
-  const padTop = distro === "fedora" || distro === "ubuntu" ? 72 : distro === "mint" ? 44 : compact ? 46 : 64;
-  const padBottom = distro === "fedora" ? 114 : distro === "mint" ? 72 : 42;
+  const padTop =
+    distro === "fedora" || distro === "ubuntu" || distro === "pop_os"
+      ? 72
+      : distro === "omarchy"
+        ? 66
+        : distro === "mint"
+          ? 44
+          : compact
+            ? 46
+            : 64;
+  const padBottom =
+    distro === "fedora" || distro === "pop_os"
+      ? 114
+      : distro === "mint"
+        ? 72
+        : distro === "omarchy"
+          ? 68
+          : 42;
   const cardPadX = compact ? 38 : 52;
   const windowPad = compact ? 24 : 32;
   const useCardWrap = layout === "card" && !distro;

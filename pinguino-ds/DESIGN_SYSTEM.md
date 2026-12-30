@@ -23,9 +23,11 @@ Lo que se repite siempre es la **marca**; lo que cambia es el **tema** y el **la
 | `fedora` | Fedora Workstation · GNOME Adwaita Dark, dock flotante inferior, ondas azules y transición *Vista Actividades* | Reels y carruseles de Linux, servidores y arquitectura |
 | `ubuntu` | Ubuntu · Yaru, wallpaper aubergine/naranja, dock vertical izquierdo, botón cerrar naranja y transición *Alt+Tab* | Reels y carruseles de terminal, DevOps y productividad |
 | `mint` | Linux Mint · Cinnamon, franjas verdes diagonales, barra inferior con menú `lm` + pestañas y transición *Minimizar/Restaurar* | Reels y carruseles de herramientas, guías y checklists |
+| `pop_os` | Pop!_OS · COSMIC, wallpaper espacial turquesa/ámbar, barra superior Workspaces + indicador `TILE`, dock flotante con launcher `P!` y transición *COSMIC Launcher + Auto-Tiling* | Reels y carruseles de productividad, arquitectura y flujos modernos |
+| `omarchy` | Omarchy · Arch + Hyprland (Tokyo Night), barra Waybar con workspaces `1..5`, ventanas tiling con borde luminoso azul/violeta, sin íconos de escritorio y transición *Hyprland Workspace Slide* | Reels y carruseles de terminal, Neovim, dev tools y sistemas minimalistas |
 
 ### Paletas (`src/design/themes.ts → PALETTES`)
-`sombrero`, `aurora`, `terminal`, `solar`, `fedora`, `yaru`, `cinnamon`.
+`sombrero`, `aurora`, `terminal`, `solar`, `fedora`, `yaru`, `cinnamon`, `cosmic`, `tokyonight`.
 
 ### Layouts por escena (`src/design/variety.ts → LAYOUTS`)
 - `intro` / `outro`: `badge`, `boot`

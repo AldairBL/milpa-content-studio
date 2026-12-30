@@ -149,11 +149,11 @@ export const Desktop: React.FC<Props> = ({ theme, children, clock, taskbar = "Te
   const seed = ctx.seed;
   const resolvedClock = clock ?? ctx.clock ?? formatCurrentClock();
 
-  // Escritorios modernos por distro (Fedora Workstation / Ubuntu Yaru / Linux Mint Cinnamon)
+  // Escritorios modernos por distro (Fedora / Ubuntu / Mint / Pop!_OS COSMIC / Omarchy Hyprland)
   if (isDistroChrome(c)) {
     const transFrames = Math.min(16, Math.max(8, Math.floor(durationInFrames / 5)));
     const activitiesActive =
-      c === "fedora" &&
+      (c === "fedora" || c === "pop_os") &&
       ((stage.sceneIndex > 0 && frame < transFrames) ||
         (stage.sceneIndex < stage.totalScenes - 1 && frame > durationInFrames - transFrames));
 
@@ -162,7 +162,7 @@ export const Desktop: React.FC<Props> = ({ theme, children, clock, taskbar = "Te
         <DistroWallpaper distro={c} />
         <PatternOverlay pattern={ctx.pattern} accent={theme.accent} accent2={theme.accent2} />
         {icons && <DistroDesktopIcons distro={c} />}
-        <DistroTopBar distro={c} clock={resolvedClock} activitiesActive={activitiesActive} />
+        <DistroTopBar distro={c} clock={resolvedClock} activitiesActive={activitiesActive} activeWorkspace={stage.sceneIndex + 1} />
         <DistroDock distro={c} activeApp={stage.activeApp} clock={resolvedClock} />
         <DistroWindowStage theme={theme} sceneIndex={stage.sceneIndex} totalScenes={stage.totalScenes}>
           {children}

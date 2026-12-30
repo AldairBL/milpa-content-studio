@@ -177,6 +177,86 @@ export const Window: React.FC<Props> = ({ theme, title, children, style, menu, p
     );
   }
 
+  if (theme.chrome === "pop_os") {
+    const ctrl = (label: string, bg: string, fg: string) => (
+      <div key={label} style={{ width: 30, height: 30, marginLeft: 8, borderRadius: "50%", background: bg, color: fg, fontSize: 15, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{label}</div>
+    );
+    return (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          borderRadius: theme.radius,
+          overflow: "hidden",
+          border: `2px solid ${theme.accent}`,
+          boxShadow: `0 26px 68px rgba(0,0,0,.58), 0 0 28px ${theme.accent}33`,
+          fontFamily: fonts.ui,
+          ...style,
+        }}
+      >
+        <div
+          style={{
+            height: 56,
+            background: "linear-gradient(180deg, #2D3239 0%, #23272D 100%)",
+            borderBottom: "1px solid rgba(72,185,199,.25)",
+            display: "flex",
+            alignItems: "center",
+            padding: "0 18px",
+            color: "#EEF4F6",
+            fontSize: 22,
+            fontWeight: 600,
+          }}
+        >
+          <span style={{ padding: "3px 9px", borderRadius: 7, background: "rgba(72,185,199,.18)", color: "#48B9C7", fontFamily: fonts.mono, fontSize: 14, fontWeight: 800, marginRight: 12 }}>COSMIC</span>
+          <span style={{ flex: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</span>
+          {ctrl("–", "rgba(255,255,255,.12)", "#EEF4F6")}
+          {ctrl("□", "rgba(255,255,255,.12)", "#EEF4F6")}
+          {ctrl("✕", "#FAA41A", "#0C1B1E")}
+        </div>
+        <div style={body}>{children}</div>
+      </div>
+    );
+  }
+
+  if (theme.chrome === "omarchy") {
+    return (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          borderRadius: theme.radius,
+          overflow: "hidden",
+          border: `2.5px solid ${theme.accent}`,
+          boxShadow: `0 0 0 1px ${theme.accent2}55, 0 26px 68px rgba(0,0,0,.66), 0 0 34px ${theme.accent}38`,
+          fontFamily: fonts.mono,
+          ...style,
+        }}
+      >
+        <div
+          style={{
+            height: 46,
+            background: "#16161E",
+            borderBottom: `1px solid ${theme.accent}44`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "0 18px",
+            color: "#C0CAF5",
+            fontSize: 19,
+            fontWeight: 700,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+            <span style={{ width: 10, height: 10, borderRadius: 3, background: theme.accent2, boxShadow: `0 0 10px ${theme.accent2}`, flexShrink: 0 }} />
+            <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</span>
+          </div>
+          <span style={{ fontSize: 14, color: "#7DCFFF", letterSpacing: 0.6, opacity: 0.85, marginLeft: 12, flexShrink: 0 }}>HYPR · TILE</span>
+        </div>
+        <div style={body}>{children}</div>
+      </div>
+    );
+  }
+
   // flat (estilo Canva / neo-brutalista)
   return (
     <div style={{ display: "flex", flexDirection: "column", borderRadius: theme.radius, border: `6px solid ${brand.ink}`, boxShadow: `14px 14px 0 ${brand.ink}`, overflow: "hidden", fontFamily: fonts.display, ...style }}>

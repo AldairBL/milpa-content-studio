@@ -419,7 +419,7 @@ final class TelegramPluginTest extends TestCase
         self::assertSame('auto', $listRes['current']);
 
         $catalogMsg = $f['client']->messages[\count($f['client']->messages) - 1];
-        foreach (['Fedora', 'Ubuntu', 'Linux Mint', 'Plano estilo Canva', 'GNOME 2005', 'Neón circuito', 'Editor IDE'] as $name) {
+        foreach (['Fedora', 'Ubuntu', 'Linux Mint', 'Pop!_OS', 'Omarchy', 'Plano estilo Canva', 'GNOME 2005', 'Neón circuito', 'Editor IDE'] as $name) {
             self::assertStringContainsString($name, $catalogMsg['text']);
         }
         self::assertSame('set_theme:auto', $catalogMsg['replyMarkup']['inline_keyboard'][0][0]['callback_data']);
@@ -438,7 +438,7 @@ final class TelegramPluginTest extends TestCase
         self::assertSame('theme_set', $setRes['action']);
         self::assertSame('fedora', $setRes['theme']);
 
-        // 3) Alias por texto: /estilo canva -> flat
+        // 3) Alias por texto: /estilo canva -> flat, /estilo omarchi -> omarchy, /estilo cosmic -> pop_os
         $aliasRes = $f['bot']->handleUpdate([
             'update_id' => 32,
             'message' => [
@@ -450,6 +450,30 @@ final class TelegramPluginTest extends TestCase
         ]);
         self::assertTrue($aliasRes['ok']);
         self::assertSame('flat', $aliasRes['theme']);
+
+        $omarchiRes = $f['bot']->handleUpdate([
+            'update_id' => 320,
+            'message' => [
+                'message_id' => 42,
+                'chat' => ['id' => 123456],
+                'from' => ['username' => 'aldair'],
+                'text' => '/estilo omarchi',
+            ],
+        ]);
+        self::assertTrue($omarchiRes['ok']);
+        self::assertSame('omarchy', $omarchiRes['theme']);
+
+        $popRes = $f['bot']->handleUpdate([
+            'update_id' => 321,
+            'message' => [
+                'message_id' => 43,
+                'chat' => ['id' => 123456],
+                'from' => ['username' => 'aldair'],
+                'text' => '/estilo pop_os',
+            ],
+        ]);
+        self::assertTrue($popRes['ok']);
+        self::assertSame('pop_os', $popRes['theme']);
 
         // 4) Cambiar diseño de un tema específico ya renderizado -> actualiza visualPlan y despacha re-render
         $topicId = $f['repo']->save(new Topic(
@@ -500,6 +524,43 @@ final class TelegramPluginTest extends TestCase
         self::assertSame('mint', $updated->visualPlan['theme']);
         self::assertSame('cinnamon', $updated->visualPlan['palette']);
         self::assertSame([(string) $topicId], array_map('strval', $f['dispatcher']->dispatchedIds));
+
+        // 5) Aplicar pop_os y omarchy vía callback_query valida paletas cosmic y tokyonight
+        $applyPop = $f['bot']->handleUpdate([
+            'update_id' => 35,
+            'callback_query' => [
+                'id' => 'cbq-apply-pop-os',
+                'from' => ['id' => 123456, 'username' => 'aldair'],
+                'message' => ['message_id' => 507, 'chat' => ['id' => 123456]],
+                'data' => 'apply_theme:' . $topicId . ':pop_os',
+            ],
+        ]);
+        self::assertTrue($applyPop['ok']);
+        self::assertSame('pop_os', $applyPop['theme']);
+        $updatedPop = $f['topics']->find($topicId);
+        self::assertNotNull($updatedPop);
+        self::assertIsArray($updatedPop->visualPlan);
+        self::assertNull(VisualIdentityPlanner::validate($updatedPop->visualPlan));
+        self::assertSame('pop_os', $updatedPop->visualPlan['theme']);
+        self::assertSame('cosmic', $updatedPop->visualPlan['palette']);
+
+        $applyOmarchy = $f['bot']->handleUpdate([
+            'update_id' => 36,
+            'callback_query' => [
+                'id' => 'cbq-apply-omarchy',
+                'from' => ['id' => 123456, 'username' => 'aldair'],
+                'message' => ['message_id' => 508, 'chat' => ['id' => 123456]],
+                'data' => 'apply_theme:' . $topicId . ':omarchy',
+            ],
+        ]);
+        self::assertTrue($applyOmarchy['ok']);
+        self::assertSame('omarchy', $applyOmarchy['theme']);
+        $updatedOmarchy = $f['topics']->find($topicId);
+        self::assertNotNull($updatedOmarchy);
+        self::assertIsArray($updatedOmarchy->visualPlan);
+        self::assertNull(VisualIdentityPlanner::validate($updatedOmarchy->visualPlan));
+        self::assertSame('omarchy', $updatedOmarchy->visualPlan['theme']);
+        self::assertSame('tokyonight', $updatedOmarchy->visualPlan['palette']);
     }
 
     public function testSimpleSingleMessageTitleAndScriptCommandsWorkForReelPostAndPlainText(): void

@@ -1,12 +1,12 @@
 import { brand } from "./tokens";
 
-export type ThemeId = "gnome2005" | "neon" | "ide" | "flat" | "fedora" | "ubuntu" | "mint";
+export type ThemeId = "gnome2005" | "neon" | "ide" | "flat" | "fedora" | "ubuntu" | "mint" | "pop_os" | "omarchy";
 
 export type Theme = {
   id: ThemeId;
   label: string;
   /** Tipo de ventana/crómo que dibuja <Window /> y <Desktop /> */
-  chrome: "gnome" | "neon" | "ide" | "flat" | "fedora" | "ubuntu" | "mint";
+  chrome: "gnome" | "neon" | "ide" | "flat" | "fedora" | "ubuntu" | "mint" | "pop_os" | "omarchy";
   bg: string; // fondo CSS completo
   text: string; // texto sobre el fondo
   muted: string;
@@ -132,6 +132,38 @@ export const THEMES: Record<ThemeId, Theme> = {
     radius: 14,
     syntax: { keyword: "#FF7B72", string: "#9BE564", comment: "#7D9382", fn: "#6ED3CF", num: "#FFD166", variable: "#D2A8FF" },
   },
+  // Pop!_OS · COSMIC (turquesa espacial + ámbar cálido + auto-tiling)
+  pop_os: {
+    id: "pop_os",
+    label: "Pop!_OS · COSMIC",
+    chrome: "pop_os",
+    bg: "radial-gradient(ellipse at 72% 22%, #1E535E 0%, #15313B 46%, #0F161D 100%)",
+    text: "#FFFFFF",
+    muted: "#BCE6EC",
+    accent: "#48B9C7",
+    accent2: "#FAA41A",
+    onAccent: "#0C1B1E",
+    codeBg: "#1B1F23",
+    codeText: "#EEF4F6",
+    radius: 16,
+    syntax: { keyword: "#F97583", string: "#7EE787", comment: "#7D8B94", fn: "#48B9C7", num: "#FAA41A", variable: "#D2A8FF" },
+  },
+  // Omarchy · Arch + Hyprland (Tokyo Night, Waybar y ventanas tiling)
+  omarchy: {
+    id: "omarchy",
+    label: "Omarchy · Hyprland",
+    chrome: "omarchy",
+    bg: "radial-gradient(ellipse at 28% 18%, #24283B 0%, #1A1B26 52%, #11121A 100%)",
+    text: "#C0CAF5",
+    muted: "#9AA5CE",
+    accent: "#7AA2F7",
+    accent2: "#BB9AF7",
+    onAccent: "#15161E",
+    codeBg: "#1A1B26",
+    codeText: "#C0CAF5",
+    radius: 10,
+    syntax: { keyword: "#BB9AF7", string: "#9ECE6A", comment: "#565F89", fn: "#7AA2F7", num: "#FF9E64", variable: "#7DCFFF" },
+  },
 };
 
 export const THEME_IDS = Object.keys(THEMES) as ThemeId[];
@@ -154,6 +186,8 @@ const PALETTES: Record<string, { accent: string; accent2: string; onAccent: stri
   fedora: { accent: "#51A2DA", accent2: "#38BDF8", onAccent: "#0B192C" },
   yaru: { accent: "#E95420", accent2: "#F99B11", onAccent: "#FFFFFF" },
   cinnamon: { accent: "#87CF3E", accent2: "#34D399", onAccent: "#122616" },
+  cosmic: { accent: "#48B9C7", accent2: "#FAA41A", onAccent: "#0C1B1E" },
+  tokyonight: { accent: "#7AA2F7", accent2: "#BB9AF7", onAccent: "#15161E" },
 };
 
 export const PALETTE_IDS = Object.keys(PALETTES);

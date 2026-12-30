@@ -3,10 +3,10 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { Theme } from "../design/themes";
 import { fonts } from "../design/tokens";
 
-export type DistroChromeId = "fedora" | "ubuntu" | "mint";
+export type DistroChromeId = "fedora" | "ubuntu" | "mint" | "pop_os" | "omarchy";
 
 export const isDistroChrome = (chrome: Theme["chrome"]): chrome is DistroChromeId =>
-  chrome === "fedora" || chrome === "ubuntu" || chrome === "mint";
+  chrome === "fedora" || chrome === "ubuntu" || chrome === "mint" || chrome === "pop_os" || chrome === "omarchy";
 
 export type AppIconId = "terminal" | "files" | "web" | "code" | "settings" | "database" | "monitor" | "notes";
 
@@ -90,8 +90,52 @@ export const AppIcon: React.FC<{ id: AppIconId; size?: number }> = ({ id, size =
   );
 };
 
-/** Wallpapers fieles a Fedora Workstation, Ubuntu Yaru y Linux Mint Cinnamon */
+/** Wallpapers fieles a Fedora, Ubuntu, Mint, Pop!_OS COSMIC y Omarchy Hyprland */
 export const DistroWallpaper: React.FC<{ distro: DistroChromeId }> = ({ distro }) => {
+  if (distro === "pop_os") {
+    return (
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 74% 20%, #1E5A68 0%, #132F3B 46%, #0D151D 100%)", overflow: "hidden" }}>
+        <svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
+          {/* Estrellas sutiles COSMIC */}
+          {[
+            [140, 210, 3], [290, 140, 2], [440, 310, 2.5], [680, 180, 2], [910, 260, 3],
+            [190, 520, 2], [860, 620, 2.5], [980, 440, 2], [110, 880, 2.5], [940, 960, 2],
+          ].map(([cx, cy, r], i) => (
+            <circle key={i} cx={cx} cy={cy} r={r} fill="#E0F7FA" opacity={0.45} />
+          ))}
+          {/* Planeta y anillos orbitales estilo Pop!_OS */}
+          <circle cx="820" cy="360" r="150" fill="#48B9C7" opacity="0.16" />
+          <circle cx="820" cy="360" r="245" fill="none" stroke="#48B9C7" strokeWidth="2.5" opacity="0.22" />
+          <ellipse cx="820" cy="360" rx="330" ry="96" transform="rotate(-18 820 360)" fill="none" stroke="#FAA41A" strokeWidth="3" opacity="0.26" />
+          {/* Relieve cósmico inferior */}
+          <path d="M -80 1360 Q 340 1160 1160 1390 L 1160 1920 L -80 1920 Z" fill="#0B1921" opacity="0.62" />
+          <path d="M -80 1560 Q 540 1390 1160 1600 L 1160 1920 L -80 1920 Z" fill="#48B9C7" opacity="0.13" />
+          <path d="M -80 1710 Q 420 1600 1160 1760 L 1160 1920 L -80 1920 Z" fill="#FAA41A" opacity="0.09" />
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
+  if (distro === "omarchy") {
+    return (
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 28% 18%, #24283B 0%, #1A1B26 52%, #11121A 100%)", overflow: "hidden" }}>
+        <svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
+          {/* Resplandor Tokyo Night en horizonte */}
+          <circle cx="240" cy="320" r="340" fill="#7AA2F7" opacity="0.08" />
+          <circle cx="880" cy="1460" r="420" fill="#BB9AF7" opacity="0.09" />
+          {/* Líneas geométricas limpias Hyprland */}
+          <line x1="0" y1="620" x2="1080" y2="340" stroke="#7AA2F7" strokeWidth="1.8" opacity="0.14" />
+          <line x1="0" y1="740" x2="1080" y2="460" stroke="#BB9AF7" strokeWidth="1.4" opacity="0.11" />
+          <line x1="0" y1="1420" x2="1080" y2="1220" stroke="#7DCFFF" strokeWidth="1.6" opacity="0.12" />
+          {/* Silueta minimalista inspirada en Arch / Omarchy */}
+          <path d="M 540 520 L 820 1180 Q 670 1090 540 1090 Q 410 1090 260 1180 Z" fill="none" stroke="#7AA2F7" strokeWidth="2.5" opacity="0.12" />
+          <path d="M 540 670 L 700 1045 Q 615 995 540 995 Q 465 995 380 1045 Z" fill="#BB9AF7" opacity="0.05" />
+          <path d="M 0 1560 L 1080 1440 L 1080 1920 L 0 1920 Z" fill="#13141C" opacity="0.65" />
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
   if (distro === "fedora") {
     return (
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 22% 14%, #2d6fb8 0%, #1d4e89 48%, #0c1f3d 100%)", overflow: "hidden" }}>
@@ -132,16 +176,149 @@ export const DistroWallpaper: React.FC<{ distro: DistroChromeId }> = ({ distro }
   );
 };
 
-/** Barra superior GNOME Shell (Fedora y Ubuntu) */
+/** Barra superior por distro (GNOME Shell, COSMIC Top Panel y Waybar de Omarchy) */
 export const DistroTopBar: React.FC<{
   distro: DistroChromeId;
   clock: string;
   compact?: boolean;
   activitiesActive?: boolean;
-}> = ({ distro, clock, compact = false, activitiesActive = false }) => {
+  activeWorkspace?: number;
+}> = ({ distro, clock, compact = false, activitiesActive = false, activeWorkspace = 1 }) => {
   if (distro === "mint") {
     return null;
   }
+
+  if (distro === "omarchy") {
+    const h = compact ? 38 : 48;
+    const fs = compact ? 15 : 19;
+    const wsActive = ((activeWorkspace - 1) % 5) + 1;
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: h,
+          background: "rgba(22, 22, 30, 0.94)",
+          borderBottom: "1px solid rgba(122,162,247,.25)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: compact ? "0 16px" : "0 22px",
+          fontFamily: fonts.mono,
+          fontSize: fs,
+          color: "#C0CAF5",
+          zIndex: 20,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: compact ? 8 : 10 }}>
+          <span style={{ color: "#7AA2F7", fontWeight: 800, fontSize: fs + 1, letterSpacing: 0.4 }}>▲ omarchy</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: 4 }}>
+            {[1, 2, 3, 4, 5].map((ws) => {
+              const active = ws === wsActive;
+              return (
+                <div
+                  key={ws}
+                  style={{
+                    minWidth: compact ? 24 : 30,
+                    height: compact ? 22 : 26,
+                    padding: "0 6px",
+                    borderRadius: 6,
+                    background: active ? "linear-gradient(135deg, #7AA2F7, #BB9AF7)" : "rgba(192,202,245,.08)",
+                    color: active ? "#15161E" : "#787C99",
+                    fontWeight: 800,
+                    fontSize: fs - 2,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {ws}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div style={{ fontWeight: 700, color: "#C0CAF5" }}>{clock}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: compact ? 8 : 12, fontSize: fs - 2, fontWeight: 700 }}>
+          <span style={{ color: "#7DCFFF" }}>HYPR</span>
+          <span style={{ color: "#9ECE6A" }}>NET</span>
+          <span style={{ color: "#BB9AF7" }}>94%</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (distro === "pop_os") {
+    const h = compact ? 42 : 54;
+    const fs = compact ? 17 : 21;
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: h,
+          background: "rgba(24, 28, 33, 0.92)",
+          borderBottom: "1px solid rgba(72,185,199,.22)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: compact ? "0 16px" : "0 24px",
+          fontFamily: fonts.ui,
+          fontSize: fs,
+          color: "#EEF4F6",
+          zIndex: 20,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div
+            style={{
+              padding: compact ? "3px 11px" : "5px 15px",
+              borderRadius: 999,
+              background: activitiesActive ? "#48B9C7" : "rgba(72,185,199,.18)",
+              color: activitiesActive ? "#0C1B1E" : "#E0F7FA",
+              fontWeight: 700,
+              fontSize: fs - 2,
+            }}
+          >
+            Workspaces
+          </div>
+          <span style={{ opacity: 0.78, fontSize: fs - 2, fontWeight: 600 }}>Aplicaciones</span>
+        </div>
+        <div style={{ fontWeight: 600, letterSpacing: 0.3 }}>{clock}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: compact ? 10 : 14 }}>
+          <div
+            style={{
+              padding: "2px 9px",
+              borderRadius: 8,
+              background: "rgba(72,185,199,.2)",
+              border: "1px solid rgba(72,185,199,.55)",
+              color: "#48B9C7",
+              fontFamily: fonts.mono,
+              fontSize: fs - 5,
+              fontWeight: 700,
+            }}
+          >
+            ⊞ TILE
+          </div>
+          <svg width={fs} height={fs} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            <circle cx="12" cy="19.5" r="1.2" fill="currentColor" />
+          </svg>
+          <svg width={fs + 4} height={fs} viewBox="0 0 28 20" fill="none" stroke="currentColor" strokeWidth="2">
+            <rect x="2" y="4" width="20" height="12" rx="3" />
+            <rect x="5" y="7" width="14" height="6" rx="1" fill="#48B9C7" stroke="none" />
+            <line x1="25" y1="8" x2="25" y2="12" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+        </div>
+      </div>
+    );
+  }
+
   const h = compact ? 42 : 54;
   const fs = compact ? 18 : 22;
   return (
@@ -206,6 +383,108 @@ export const DistroDock: React.FC<{
   clock?: string;
   compact?: boolean;
 }> = ({ distro, activeApp = "terminal", clock = "15:42", compact = false }) => {
+  if (distro === "pop_os") {
+    const iconSize = compact ? 46 : 58;
+    return (
+      <div
+        style={{
+          position: "absolute",
+          bottom: compact ? 18 : 34,
+          left: 0,
+          right: 0,
+          display: "flex",
+          justifyContent: "center",
+          zIndex: 20,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: compact ? 13 : 17,
+            padding: compact ? "10px 18px" : "13px 24px",
+            borderRadius: compact ? 20 : 26,
+            background: "rgba(28, 32, 38, 0.90)",
+            border: "1.5px solid rgba(72,185,199,.38)",
+            boxShadow: "0 18px 44px rgba(0,0,0,.55)",
+          }}
+        >
+          {/* Botón COSMIC Launcher */}
+          <div
+            style={{
+              width: iconSize,
+              height: iconSize,
+              borderRadius: Math.round(iconSize * 0.24),
+              background: "linear-gradient(145deg, #48B9C7, #267985)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#0C1B1E",
+              fontFamily: fonts.display,
+              fontWeight: 900,
+              fontSize: compact ? 20 : 25,
+              boxShadow: "0 6px 16px rgba(72,185,199,.35)",
+            }}
+          >
+            P!
+          </div>
+          <div style={{ width: 1.5, height: iconSize * 0.72, background: "rgba(255,255,255,.16)" }} />
+          {DOCK_ITEMS.slice(0, 5).map((id) => {
+            const active = id === activeApp;
+            return (
+              <div key={id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5 }}>
+                <div style={{ transform: active ? "scale(1.08)" : "scale(1)" }}>
+                  <AppIcon id={id} size={iconSize} />
+                </div>
+                <div style={{ width: active ? 18 : 6, height: 5, borderRadius: 99, background: active ? "#FAA41A" : "rgba(72,185,199,.35)" }} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (distro === "omarchy") {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          bottom: compact ? 14 : 26,
+          left: 0,
+          right: 0,
+          display: "flex",
+          justifyContent: "center",
+          zIndex: 20,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: compact ? 14 : 20,
+            padding: compact ? "7px 16px" : "9px 22px",
+            borderRadius: 12,
+            background: "rgba(22, 22, 30, 0.88)",
+            border: "1px solid rgba(122,162,247,.32)",
+            boxShadow: "0 12px 32px rgba(0,0,0,.48)",
+            fontFamily: fonts.mono,
+            fontSize: compact ? 13 : 16,
+            color: "#9AA5CE",
+          }}
+        >
+          <span><strong style={{ color: "#7AA2F7" }}>Super+Space</strong> Launcher</span>
+          <span style={{ opacity: 0.35 }}>•</span>
+          <span><strong style={{ color: "#BB9AF7" }}>Super+1..5</strong> Workspaces</span>
+          <span style={{ opacity: 0.35 }}>•</span>
+          <span style={{ color: "#9ECE6A", fontWeight: 700 }}>Hyprland</span>
+        </div>
+      </div>
+    );
+  }
+
   if (distro === "fedora") {
     const iconSize = compact ? 48 : 60;
     return (
@@ -388,6 +667,11 @@ export const DistroDock: React.FC<{
 
 /** Íconos de escritorio vectoriales para Reels (sin solaparse con los títulos ni ventanas) */
 export const DistroDesktopIcons: React.FC<{ distro: DistroChromeId }> = ({ distro }) => {
+  // Omarchy / Hyprland es un tiling WM puro controlado por teclado (sin íconos en escritorio)
+  if (distro === "omarchy") {
+    return null;
+  }
+
   const items: Array<{ id: AppIconId; label: string }> = [
     { id: "files", label: "Carpeta" },
     { id: "terminal", label: "Terminal" },
@@ -419,11 +703,19 @@ export const DistroDesktopIcons: React.FC<{ distro: DistroChromeId }> = ({ distr
   );
 };
 
-/** Panel de aplicaciones estilo launcher (para portadas de carrusel Fedora/Ubuntu/Mint) */
+/** Panel de aplicaciones estilo launcher (para portadas de carrusel de distros) */
 export const DistroAppGrid: React.FC<{ distro: DistroChromeId }> = ({ distro }) => {
   const apps: AppIconId[] = ["terminal", "files", "web", "code", "settings", "database", "monitor", "notes"];
   const borderColor =
-    distro === "ubuntu" ? "rgba(233,84,32,.35)" : distro === "mint" ? "rgba(135,207,62,.35)" : "rgba(81,162,218,.35)";
+    distro === "ubuntu"
+      ? "rgba(233,84,32,.35)"
+      : distro === "mint"
+        ? "rgba(135,207,62,.35)"
+        : distro === "pop_os"
+          ? "rgba(72,185,199,.42)"
+          : distro === "omarchy"
+            ? "rgba(122,162,247,.42)"
+            : "rgba(81,162,218,.35)";
   return (
     <div
       style={{
@@ -449,7 +741,16 @@ export const DistroAppGrid: React.FC<{ distro: DistroChromeId }> = ({ distro }) 
 
 /** Mini-dashboard Monitor del sistema (usado en Overview de Fedora o slides de rendimiento) */
 export const DistroSystemMonitor: React.FC<{ distro: DistroChromeId; accent: string; compact?: boolean }> = ({ distro, accent, compact = false }) => {
-  const barColor = distro === "ubuntu" ? "#E95420" : distro === "mint" ? "#87CF3E" : accent;
+  const barColor =
+    distro === "ubuntu"
+      ? "#E95420"
+      : distro === "mint"
+        ? "#87CF3E"
+        : distro === "pop_os"
+          ? "#48B9C7"
+          : distro === "omarchy"
+            ? "#7AA2F7"
+            : accent;
   const rows = [
     { label: "CPU", pct: 62, color: barColor },
     { label: "Memoria", pct: 48, color: "#EF4444" },
@@ -500,6 +801,8 @@ export const DistroSystemMonitor: React.FC<{ distro: DistroChromeId; accent: str
  * - fedora: Vista Actividades (zoom-out con mini-ventanas en paralelo + zoom-in).
  * - ubuntu: Selector Alt+Tab Yaru con foco naranja saltando de ícono + fundido.
  * - mint: Minimizar hacia la barra de tareas Cinnamon y restaurar desde ella.
+ * - pop_os: COSMIC Launcher (Super) + encaje auto-tiling con borde turquesa.
+ * - omarchy: Cambio de workspace horizontal Hyprland + barra rápida Omarchy/Walker.
  */
 export const DistroWindowStage: React.FC<{
   theme: Theme;
@@ -674,6 +977,154 @@ export const DistroWindowStage: React.FC<{
       >
         {children}
       </div>
+    );
+  }
+
+  // 4) POP!_OS COSMIC: Auto-tiling snap + COSMIC Launcher HUD (Super)
+  if (chrome === "pop_os") {
+    const hudExit = isLast
+      ? 0
+      : interpolate(frame, [exitStart - 2, exitStart + 4, durationInFrames], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const hudEnter = isFirst
+      ? 0
+      : interpolate(frame, [0, 8, 13], [1, 0.65, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const hudOpacity = Math.max(hudExit, hudEnter);
+    const enterScale = isFirst ? 0.94 + 0.06 * enterP : 0.90 + 0.10 * enterP;
+    const enterX = isFirst ? 0 : (1 - enterP) * 90;
+    const exitScale = 1 - exitP * 0.08;
+    const exitX = -exitP * 90;
+    const winScale = exitP > 0 ? exitScale : enterScale;
+    const winX = exitP > 0 ? exitX : enterX;
+    const winOpacity = interpolate(frame, [0, 7, durationInFrames - 7, durationInFrames], [0, 1, 1, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    const wsLabel = `Workspace ${(sceneIndex % 4) + 1} · Auto-Tiling ON`;
+
+    return (
+      <AbsoluteFill>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            opacity: winOpacity,
+            transform: `translateX(${winX}px) scale(${winScale})`,
+            zIndex: 2,
+          }}
+        >
+          {children}
+        </div>
+        {hudOpacity > 0.03 && (
+          <div
+            style={{
+              position: "absolute",
+              top: 230,
+              left: 0,
+              right: 0,
+              display: "flex",
+              justifyContent: "center",
+              pointerEvents: "none",
+              zIndex: 18,
+              opacity: hudOpacity,
+            }}
+          >
+            <div
+              style={{
+                width: 680,
+                padding: "18px 26px",
+                borderRadius: 18,
+                background: "rgba(24, 28, 34, 0.95)",
+                border: "2px solid #48B9C7",
+                boxShadow: "0 22px 54px rgba(0,0,0,.65), 0 0 28px rgba(72,185,199,.32)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                fontFamily: fonts.ui,
+                color: "#EEF4F6",
+                transform: `scale(${0.94 + hudOpacity * 0.06})`,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <span style={{ color: "#48B9C7", fontWeight: 900, fontSize: 24 }}>⊞</span>
+                <span style={{ fontSize: 22, fontWeight: 700 }}>COSMIC Launcher</span>
+              </div>
+              <span style={{ fontFamily: fonts.mono, fontSize: 17, color: "#FAA41A", fontWeight: 700 }}>{wsLabel}</span>
+            </div>
+          </div>
+        )}
+      </AbsoluteFill>
+    );
+  }
+
+  // 5) OMARCHY (ARCH + HYPRLAND): Deslizamiento de workspace + píldora Walker/Hyprland
+  if (chrome === "omarchy") {
+    const enterX = isFirst ? 0 : (1 - enterP) * 180;
+    const exitX = -exitP * 180;
+    const slideX = exitP > 0 ? exitX : enterX;
+    const scale = exitP > 0 ? 1 - exitP * 0.04 : isFirst ? 0.96 + 0.04 * enterP : 0.94 + 0.06 * enterP;
+    const opacity = interpolate(frame, [0, 6, durationInFrames - 6, durationInFrames], [0, 1, 1, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    const hudExit = isLast
+      ? 0
+      : interpolate(frame, [exitStart - 1, exitStart + 4, durationInFrames], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const hudEnter = isFirst
+      ? 0
+      : interpolate(frame, [0, 7, 12], [1, 0.65, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const hudOpacity = Math.max(hudExit, hudEnter);
+    const targetWs = ((hudExit > hudEnter ? sceneIndex + 1 : sceneIndex) % 5) + 1;
+
+    return (
+      <AbsoluteFill>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            opacity,
+            transform: `translateX(${slideX}px) scale(${scale})`,
+            zIndex: 2,
+          }}
+        >
+          {children}
+        </div>
+        {hudOpacity > 0.03 && (
+          <div
+            style={{
+              position: "absolute",
+              top: 224,
+              left: 0,
+              right: 0,
+              display: "flex",
+              justifyContent: "center",
+              pointerEvents: "none",
+              zIndex: 18,
+              opacity: hudOpacity,
+            }}
+          >
+            <div
+              style={{
+                padding: "14px 26px",
+                borderRadius: 12,
+                background: "rgba(22, 22, 30, 0.95)",
+                border: "2px solid #7AA2F7",
+                boxShadow: "0 18px 46px rgba(0,0,0,.65), 0 0 26px rgba(187,154,247,.32)",
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
+                fontFamily: fonts.mono,
+                color: "#C0CAF5",
+                fontSize: 20,
+              }}
+            >
+              <span style={{ color: "#7AA2F7", fontWeight: 800 }}>▲ omarchy</span>
+              <span style={{ opacity: 0.4 }}>›</span>
+              <span>workspace <strong style={{ color: "#BB9AF7" }}>#{targetWs}</strong></span>
+              <span style={{ fontSize: 16, color: "#9ECE6A", padding: "3px 10px", borderRadius: 6, background: "rgba(158,206,106,.14)" }}>tiling</span>
+            </div>
+          </div>
+        )}
+      </AbsoluteFill>
     );
   }
 
